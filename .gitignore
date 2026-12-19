@@ -1,0 +1,6 @@
+.DS_Store
+照片缩小.app/
+dist/
+*.zip
+_probe/
+_test_photos/
