@@ -1,6 +1,8 @@
 .DS_Store
 照片缩小.app/
+PhotoShrink.app/
 dist/
 *.zip
+*.dmg
 _probe/
 _test_photos/

@@ -18,24 +18,38 @@
   - 默认输出 `原文件名_缩小.jpg` 到原照片同一文件夹
   - 重名时不覆盖，自动递增为 `_缩小-1.jpg`、`_缩小-2.jpg`、`_缩小-3.jpg`
 
-## 直接下载使用
+## 安装使用（推荐）
 
-前往本仓库的 [Releases](../../releases) 下载最新打包好的 `PhotoShrink-*.zip`，解压得到 `照片缩小.app` 后双击运行。
+前往 [Releases](https://github.com/arbortian/PhotoShrink/releases) 下载最新版本的安装包 **`PhotoShrink-1.0.0-Universal.dmg`**：
 
-> 首次打开若 macOS 提示「无法验证开发者」（本应用使用本地 ad-hoc 签名，未购买 Apple 开发者证书），右键点击 `照片缩小.app` → 选择 **打开**，或在终端执行：
->
-> ```bash
-> xattr -cr 照片缩小.app
-> ```
+1. 双击打开 `.dmg` 镜像；
+2. 将左侧 **照片缩小（PhotoShrink）** 图标拖入右侧 **Applications（应用程序）** 文件夹；
+3. 从「应用程序」或聚焦搜索启动即可使用。
 
-## 从源码编译打包
+> 本安装包为 **Apple Silicon & Intel 通用架构（Universal Binary）**，已通过 **Developer ID 签名与 Apple 官方公证（Notarized）**，macOS 13.0+ 可直接安装运行，无 Gatekeeper 拦截弹窗。
+
+## 从源码编译与打包
 
 系统要求：macOS 13.0+，已安装 Xcode Command Line Tools。
 
 ```bash
-# 编译生成 照片缩小.app
-./build.sh
+# 1. 编译并签名 Universal .app（输出至 dist/PhotoShrink.app）
+./scripts/build_app.sh
 
-# 编译并打包为 dist/ 下的 zip（支持 Universal 通用包）
-./build.sh --package
+# 本地快速单架构调试编译
+BUILD_UNIVERSAL=0 ./scripts/build_app.sh
+
+# 2. 制作带拖拽安装界面的发布版 DMG（输出至 dist/PhotoShrink-1.0.0-Universal.dmg）
+./scripts/build_dmg.sh
+
+# 3. 提交 Apple 公证并装订票据
+./scripts/notarize.sh dist/PhotoShrink-1.0.0-Universal.dmg
+```
+
+也支持通过根目录快捷脚本一键执行：
+
+```bash
+./build.sh            # 本地单架构编译
+./build.sh --dmg      # 编译 Universal .app 并打包 DMG
+./build.sh --release  # 编译、打包 DMG 并执行 Apple 公证
 ```
